@@ -1,0 +1,914 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dossier de Inversión · Ciudad Marsella, San Juan Opico</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400;1,9..144,500&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --cream:#F4EFE3;
+    --cream-deep:#EAE2CE;
+    --cream-warm:#EDE5D1;
+    --espresso:#2A1F18;
+    --espresso-soft:#5C4A3D;
+    --espresso-mute:#8A7560;
+    --forest:#2E3D2A;
+    --forest-soft:#4A5D44;
+    --terracotta:#B5613D;
+    --terracotta-deep:#8A4729;
+    --gold:#B8893C;
+    --rule:rgba(42,31,24,0.12);
+    --rule-soft:rgba(42,31,24,0.06);
+    --danger:#A0392B;
+    --success:#3A6B3A;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    font-family:'Outfit',sans-serif;
+    font-weight:300;
+    background:var(--cream);
+    color:var(--espresso);
+    line-height:1.65;
+    -webkit-font-smoothing:antialiased;
+    overflow-x:hidden;
+  }
+  .grain{
+    position:fixed;inset:0;pointer-events:none;z-index:1;opacity:0.35;
+    background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3'/%3E%3CfeColorMatrix values='0 0 0 0 0.165 0 0 0 0 0.122 0 0 0 0 0.094 0 0 0 0.4 0'/%3E%3C/filter%3E%3Crect width='200' height='200' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+  .container{max-width:1080px;margin:0 auto;padding:0 2rem;position:relative;z-index:2}
+  .serif{font-family:'Fraunces',serif;font-weight:400}
+  .serif-italic{font-family:'Fraunces',serif;font-style:italic;font-weight:400}
+
+  /* === HEADER === */
+  header{
+    padding:3rem 0 2rem;
+    border-bottom:0.5px solid var(--rule);
+  }
+  .header-top{
+    display:flex;justify-content:space-between;align-items:baseline;
+    font-size:11px;letter-spacing:0.18em;text-transform:uppercase;
+    color:var(--espresso-mute);
+    margin-bottom:4rem;
+  }
+  .header-top .ornament{color:var(--terracotta);font-size:18px;letter-spacing:0}
+  .eyebrow{font-size:11px;letter-spacing:0.22em;text-transform:uppercase;color:var(--terracotta-deep);margin-bottom:1.5rem}
+  h1.title{
+    font-family:'Fraunces',serif;font-weight:400;
+    font-size:clamp(48px,7vw,88px);
+    line-height:0.98;letter-spacing:-0.02em;
+    margin-bottom:0.5rem;color:var(--espresso);
+  }
+  h1.title em{font-style:italic;color:var(--terracotta-deep);font-weight:400}
+  .subtitle{
+    font-size:18px;color:var(--espresso-soft);max-width:620px;margin-top:1.5rem;
+    font-weight:300;line-height:1.55;
+  }
+  .header-meta{
+    margin-top:3rem;
+    display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));
+    gap:2rem;padding-top:2rem;border-top:0.5px solid var(--rule);
+  }
+  .header-meta div p:first-child{font-size:10px;letter-spacing:0.18em;text-transform:uppercase;color:var(--espresso-mute);margin-bottom:6px}
+  .header-meta div p:last-child{font-family:'Fraunces',serif;font-size:16px;color:var(--espresso)}
+
+  /* === SECTIONS === */
+  section{padding:5rem 0;border-bottom:0.5px solid var(--rule)}
+  .section-num{
+    font-family:'Fraunces',serif;font-style:italic;
+    font-size:13px;color:var(--terracotta-deep);
+    margin-bottom:0.5rem;letter-spacing:0.05em;
+  }
+  h2.section-heading{
+    font-family:'Fraunces',serif;font-weight:400;
+    font-size:clamp(32px,4.5vw,52px);
+    line-height:1.08;letter-spacing:-0.015em;
+    margin-bottom:0.5rem;
+  }
+  h2.section-heading em{font-style:italic;color:var(--terracotta-deep)}
+  .section-lede{
+    font-size:17px;color:var(--espresso-soft);margin-top:1rem;
+    max-width:680px;line-height:1.6;
+  }
+
+  /* === DASHBOARD === */
+  .dashboard{
+    margin-top:3rem;
+    display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));
+    gap:1px;background:var(--rule);
+    border:0.5px solid var(--rule);
+  }
+  .metric{
+    background:var(--cream);padding:1.75rem 1.5rem;
+  }
+  .metric .label{
+    font-size:10px;letter-spacing:0.18em;text-transform:uppercase;
+    color:var(--espresso-mute);margin-bottom:0.75rem;
+  }
+  .metric .value{
+    font-family:'Fraunces',serif;font-weight:400;
+    font-size:38px;line-height:1;letter-spacing:-0.02em;
+    color:var(--espresso);margin-bottom:0.5rem;
+  }
+  .metric .note{font-size:12px;color:var(--espresso-soft);line-height:1.4}
+  .metric.highlight .value{color:var(--terracotta-deep)}
+
+  /* === PROPERTY === */
+  .property-grid{
+    margin-top:3rem;
+    display:grid;grid-template-columns:1.2fr 1fr;gap:3rem;
+  }
+  @media (max-width:760px){.property-grid{grid-template-columns:1fr}}
+  .property-card{
+    background:var(--cream-warm);
+    padding:2rem;border-radius:2px;
+    position:relative;
+  }
+  .property-card::before{
+    content:"";position:absolute;top:0;left:0;width:40px;height:2px;background:var(--terracotta);
+  }
+  .property-card h3{
+    font-family:'Fraunces',serif;font-weight:400;font-size:22px;
+    margin-bottom:1.5rem;color:var(--espresso);
+  }
+  .amenity-list{list-style:none}
+  .amenity-list li{
+    padding:0.6rem 0;border-bottom:0.5px solid var(--rule-soft);
+    display:flex;align-items:flex-start;gap:0.75rem;
+    font-size:14px;color:var(--espresso);
+  }
+  .amenity-list li:last-child{border-bottom:none}
+  .amenity-list li::before{
+    content:"";display:inline-block;width:6px;height:6px;border-radius:50%;
+    background:var(--terracotta);margin-top:9px;flex-shrink:0;
+  }
+  .property-context p{
+    font-size:15px;line-height:1.75;color:var(--espresso-soft);margin-bottom:1rem;
+  }
+  .pullquote{
+    font-family:'Fraunces',serif;font-style:italic;font-size:24px;line-height:1.4;
+    color:var(--terracotta-deep);border-left:2px solid var(--terracotta);
+    padding:1rem 0 1rem 1.5rem;margin-top:2rem;
+  }
+
+  /* === CALCULATOR === */
+  .calc-wrap{
+    margin-top:3rem;background:var(--cream-warm);
+    padding:2.5rem;border-radius:2px;
+  }
+  .calc-row{
+    display:grid;grid-template-columns:1fr 1fr;gap:2.5rem;margin-bottom:2rem;
+  }
+  @media (max-width:680px){.calc-row{grid-template-columns:1fr;gap:1.5rem}}
+  .calc-label{
+    font-size:11px;letter-spacing:0.18em;text-transform:uppercase;
+    color:var(--espresso-mute);margin-bottom:0.75rem;
+  }
+  .slider-row{display:flex;align-items:center;gap:1rem}
+  input[type="range"]{
+    flex:1;-webkit-appearance:none;appearance:none;
+    height:2px;background:var(--rule);outline:none;
+  }
+  input[type="range"]::-webkit-slider-thumb{
+    -webkit-appearance:none;appearance:none;
+    width:18px;height:18px;border-radius:50%;
+    background:var(--terracotta);cursor:pointer;
+    border:3px solid var(--cream-warm);
+    box-shadow:0 0 0 1px var(--terracotta);
+  }
+  input[type="range"]::-moz-range-thumb{
+    width:18px;height:18px;border-radius:50%;
+    background:var(--terracotta);cursor:pointer;border:3px solid var(--cream-warm);
+  }
+  .slider-value{
+    font-family:'Fraunces',serif;font-size:22px;color:var(--espresso);
+    min-width:80px;text-align:right;
+  }
+  .calc-results{
+    display:grid;grid-template-columns:repeat(3,1fr);gap:1px;
+    background:var(--rule);border:0.5px solid var(--rule);margin-top:2rem;
+  }
+  @media (max-width:560px){.calc-results{grid-template-columns:1fr}}
+  .calc-result{
+    background:var(--cream-warm);padding:1.5rem;text-align:center;
+  }
+  .calc-result .label{
+    font-size:10px;letter-spacing:0.18em;text-transform:uppercase;
+    color:var(--espresso-mute);margin-bottom:0.5rem;
+  }
+  .calc-result .value{
+    font-family:'Fraunces',serif;font-size:32px;color:var(--espresso);line-height:1;
+  }
+  .calc-result.feasible .value{color:var(--success)}
+  .calc-result.moderate .value{color:var(--gold)}
+  .calc-result.difficult .value{color:var(--danger)}
+
+  /* === MONTHLY === */
+  .chart-wrap{
+    margin-top:2.5rem;
+    background:var(--cream-warm);padding:2rem;
+  }
+  .legend{
+    display:flex;flex-wrap:wrap;gap:1.5rem;margin-bottom:1.25rem;
+    font-size:11px;letter-spacing:0.08em;text-transform:uppercase;
+    color:var(--espresso-soft);
+  }
+  .legend-dot{
+    display:inline-block;width:10px;height:10px;border-radius:50%;
+    margin-right:6px;vertical-align:-1px;
+  }
+  .chart-container{position:relative;width:100%;height:280px}
+
+  /* === MONTH CARDS === */
+  .month-grid{
+    margin-top:3rem;
+    display:grid;grid-template-columns:1fr 1fr;gap:2rem;
+  }
+  @media (max-width:680px){.month-grid{grid-template-columns:1fr}}
+  .month-card{
+    background:var(--cream-warm);padding:2.5rem;border-radius:2px;position:relative;
+  }
+  .month-card.worst{border-top:3px solid var(--danger)}
+  .month-card.peak{border-top:3px solid var(--success)}
+  .month-card .month-label{
+    font-size:11px;letter-spacing:0.22em;text-transform:uppercase;
+    color:var(--espresso-mute);margin-bottom:0.5rem;
+  }
+  .month-card .month-name{
+    font-family:'Fraunces',serif;font-style:italic;font-size:28px;
+    color:var(--espresso);margin-bottom:1.5rem;
+  }
+  .month-card .month-amount{
+    font-family:'Fraunces',serif;font-size:54px;line-height:1;
+    color:var(--espresso);margin-bottom:0.5rem;letter-spacing:-0.02em;
+  }
+  .month-card.worst .month-amount{color:var(--danger)}
+  .month-card.peak .month-amount{color:var(--success)}
+  .month-card .month-meta{font-size:13px;color:var(--espresso-soft);margin-bottom:1.5rem}
+  .month-card .month-strategy{
+    font-size:14px;line-height:1.65;color:var(--espresso);
+    padding-top:1.25rem;border-top:0.5px solid var(--rule);
+  }
+
+  /* === PLATFORM LAYERS === */
+  .layer{
+    margin-top:3rem;padding-left:2rem;
+    border-left:1px solid var(--rule);position:relative;
+  }
+  .layer-num{
+    position:absolute;left:-12px;top:0;width:24px;height:24px;
+    background:var(--cream);
+    font-family:'Fraunces',serif;font-style:italic;
+    font-size:13px;color:var(--terracotta-deep);
+    display:flex;align-items:center;justify-content:center;
+  }
+  .layer-title{
+    font-family:'Fraunces',serif;font-size:24px;color:var(--espresso);
+    margin-bottom:0.5rem;
+  }
+  .layer-desc{font-size:14px;color:var(--espresso-soft);margin-bottom:1.5rem}
+  .platform-grid{
+    display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:1px;
+    background:var(--rule);border:0.5px solid var(--rule);
+  }
+  .platform{
+    background:var(--cream);padding:1.5rem;
+  }
+  .platform-header{
+    display:flex;justify-content:space-between;align-items:baseline;
+    margin-bottom:0.75rem;
+  }
+  .platform-name{
+    font-family:'Fraunces',serif;font-size:18px;color:var(--espresso);
+  }
+  .platform-tag{
+    font-size:9px;letter-spacing:0.18em;text-transform:uppercase;
+    padding:3px 8px;border-radius:2px;
+  }
+  .tag-essential{background:var(--terracotta);color:var(--cream)}
+  .tag-recommended{background:var(--forest);color:var(--cream)}
+  .tag-free{background:var(--gold);color:var(--cream)}
+  .platform-desc{font-size:13px;color:var(--espresso-soft);line-height:1.55;margin-bottom:0.75rem}
+  .platform-audience{
+    font-size:11px;color:var(--espresso-mute);font-style:italic;
+    padding-top:0.5rem;border-top:0.5px solid var(--rule-soft);
+  }
+
+  /* === TIMELINE === */
+  .timeline{margin-top:3rem;position:relative;padding-left:2rem}
+  .timeline::before{
+    content:"";position:absolute;left:0;top:8px;bottom:8px;width:1px;
+    background:var(--rule);
+  }
+  .phase{
+    position:relative;padding-bottom:2.5rem;
+  }
+  .phase::before{
+    content:"";position:absolute;left:-2.4rem;top:6px;
+    width:9px;height:9px;border-radius:50%;
+    background:var(--cream);border:2px solid var(--terracotta);
+  }
+  .phase-label{
+    font-size:11px;letter-spacing:0.22em;text-transform:uppercase;
+    color:var(--terracotta-deep);margin-bottom:0.5rem;
+  }
+  .phase-title{
+    font-family:'Fraunces',serif;font-size:24px;color:var(--espresso);margin-bottom:1rem;
+  }
+  .phase-actions{list-style:none}
+  .phase-actions li{
+    padding:0.5rem 0;font-size:14px;line-height:1.6;color:var(--espresso);
+    display:flex;gap:0.75rem;
+  }
+  .phase-actions li::before{
+    content:"→";color:var(--terracotta);flex-shrink:0;font-weight:500;
+  }
+
+  /* === WARNING === */
+  .warning{
+    margin-top:3rem;padding:2rem 2.5rem;
+    background:#F5E8DC;border-left:3px solid var(--terracotta);
+  }
+  .warning .label{
+    font-size:11px;letter-spacing:0.18em;text-transform:uppercase;
+    color:var(--terracotta-deep);margin-bottom:0.75rem;
+  }
+  .warning .title{
+    font-family:'Fraunces',serif;font-size:22px;color:var(--espresso);margin-bottom:0.75rem;
+  }
+  .warning .body{font-size:14px;line-height:1.65;color:var(--espresso-soft)}
+
+  /* === FOOTER === */
+  footer{
+    padding:4rem 0;text-align:center;
+  }
+  footer .mark{
+    font-family:'Fraunces',serif;font-style:italic;
+    font-size:20px;color:var(--terracotta-deep);margin-bottom:1rem;
+  }
+  footer .meta{
+    font-size:11px;letter-spacing:0.18em;text-transform:uppercase;
+    color:var(--espresso-mute);
+  }
+
+  /* === ANIMATIONS === */
+  @keyframes fadeUp{
+    from{opacity:0;transform:translateY(20px)}
+    to{opacity:1;transform:translateY(0)}
+  }
+  .fade-up{animation:fadeUp 0.8s cubic-bezier(0.16,1,0.3,1) backwards}
+  .delay-1{animation-delay:0.1s}
+  .delay-2{animation-delay:0.2s}
+  .delay-3{animation-delay:0.3s}
+
+  /* === PRINT === */
+  @media print{
+    .grain{display:none}
+    body{background:white}
+    section{page-break-inside:avoid;padding:2rem 0}
+  }
+</style>
+</head>
+<body>
+<div class="grain"></div>
+
+<div class="container">
+
+  <header>
+    <div class="header-top">
+      <span>Dossier privado de inversión</span>
+      <span class="ornament">❦</span>
+      <span>Edición 01 · 2026</span>
+    </div>
+    <div class="fade-up">
+      <p class="eyebrow">Análisis estratégico · Renta vacacional</p>
+      <h1 class="title">Ciudad Marsella,<br><em>San Juan Opico</em></h1>
+      <p class="subtitle">
+        Un análisis serio sobre el potencial de tu propiedad de lujo como Airbnb,
+        construido sobre datos del mercado salvadoreño y una estrategia multi-canal
+        diseñada para cubrir tu hipoteca y construir patrimonio.
+      </p>
+    </div>
+    <div class="header-meta">
+      <div><p>Mercado</p><p>San Juan Opico · La Libertad</p></div>
+      <div><p>Categoría</p><p>Propiedad premium residencial</p></div>
+      <div><p>Tarifa de mercado</p><p>$90 – $110 por noche</p></div>
+      <div><p>Horizonte</p><p>12 meses, año 1 de operación</p></div>
+    </div>
+  </header>
+
+  <section>
+    <p class="section-num">i.</p>
+    <h2 class="section-heading">Resumen <em>ejecutivo</em></h2>
+    <p class="section-lede">
+      Las cifras que definen el caso de inversión. Construidas a partir de la
+      tarifa real observada en la app, la data nacional de El Salvador (47% de
+      ocupación promedio, según Revista E&amp;N), y el ajuste premium que
+      justifican tus amenidades.
+    </p>
+
+    <div class="dashboard">
+      <div class="metric">
+        <p class="label">Solo Airbnb · Bruto</p>
+        <p class="value">$16,065</p>
+        <p class="note">42% ocupación, 153 noches/año</p>
+      </div>
+      <div class="metric highlight">
+        <p class="label">Solo Airbnb · Neto</p>
+        <p class="value">$11,312</p>
+        <p class="note">$943/mes después de costos</p>
+      </div>
+      <div class="metric">
+        <p class="label">Multi-canal · Bruto</p>
+        <p class="value">$22,995</p>
+        <p class="note">60% ocupación, 219 noches/año</p>
+      </div>
+      <div class="metric highlight">
+        <p class="label">Multi-canal · Neto</p>
+        <p class="value">$15,664</p>
+        <p class="note">$1,305/mes después de costos</p>
+      </div>
+    </div>
+    <p style="margin-top:1.5rem;font-size:13px;color:var(--espresso-mute);font-style:italic;max-width:680px;">
+      Las cifras netas descuentan comisiones de plataforma, limpieza por estancia,
+      suministros, reserva de mantenimiento (10%) y servicios extra. Margen neto
+      operativo: ~70% del bruto. Detalle completo en la sección VII.
+    </p>
+  </section>
+
+  <section>
+    <p class="section-num">ii.</p>
+    <h2 class="section-heading">La <em>propiedad</em></h2>
+    <p class="section-lede">
+      Lo que distingue tu casa del resto del inventario de Ciudad Marsella —
+      y por qué justifica posicionamiento premium incluso en un mercado donde
+      la tarifa promedio ronda los $90.
+    </p>
+
+    <div class="property-grid">
+      <div class="property-card">
+        <h3>Amenidades premium</h3>
+        <ul class="amenity-list">
+          <li>Aire acondicionado independiente en habitaciones</li>
+          <li>Terraza techada de 3 × 3.4 metros</li>
+          <li>Lavandería techada con secadora a gas</li>
+          <li>Pantry de cocina amplia</li>
+          <li>Internet satelital Starlink</li>
+          <li>Cuarto extra de 3 × 2 metros (home office o invitados)</li>
+          <li>Cisterna y bomba de agua de respaldo</li>
+          <li>Ducha eléctrica para agua caliente</li>
+          <li>Patio extendido de 3 × 3 metros</li>
+        </ul>
+      </div>
+      <div class="property-context">
+        <p>
+          El mercado de Ciudad Marsella se mueve entre los $90 y $110 por noche
+          según el inventario activo en Airbnb. La mayoría son casas estándar
+          en residencial: piscina comunal, A/C, seguridad 24/7.
+        </p>
+        <p>
+          Tu casa rompe ese estándar en tres puntos concretos que importan al
+          huésped que sí pagará la tarifa alta: <span class="serif-italic">Starlink</span>
+          (atrae nómadas digitales y a quien viene a trabajar remoto), la
+          <span class="serif-italic">cisterna</span> (resuelve el problema #1
+          que cualquier salvadoreño teme: que corten el agua), y la <span class="serif-italic">
+          flexibilidad espacial</span> del cuarto extra y la terraza techada
+          (amplía tu mercado a grupos, familias extendidas, y estadías de un mes).
+        </p>
+        <blockquote class="pullquote">
+          El 49% de los alquileres vacacionales en El&nbsp;Salvador tienen piscina.
+          Tú compites también con cisterna, Starlink y un cuarto de respaldo.
+        </blockquote>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <p class="section-num">iii.</p>
+    <h2 class="section-heading">Calculadora de <em>hipoteca</em></h2>
+    <p class="section-lede">
+      Ajusta los controles para ver, en tiempo real, cuántas noches al mes
+      necesitas reservar para cubrir tu hipoteca — y cuán factible es esa meta.
+      <span class="serif-italic">El cálculo asume 30% de costos operativos</span>
+      (comisiones, limpieza, suministros, mantenimiento) y opera sobre el
+      ingreso neto, no el bruto.
+    </p>
+
+    <div class="calc-wrap">
+      <div class="calc-row">
+        <div>
+          <p class="calc-label">Hipoteca mensual</p>
+          <div class="slider-row">
+            <input type="range" id="mortSlider" min="300" max="1500" value="700" step="10">
+            <span class="slider-value" id="mortVal">$700</span>
+          </div>
+        </div>
+        <div>
+          <p class="calc-label">Tarifa por noche</p>
+          <div class="slider-row">
+            <input type="range" id="rateSlider" min="80" max="150" value="105" step="5">
+            <span class="slider-value" id="rateVal">$105</span>
+          </div>
+        </div>
+      </div>
+      <div class="calc-results">
+        <div class="calc-result">
+          <p class="label">Noches al mes</p>
+          <p class="value" id="nightsNeeded">7</p>
+        </div>
+        <div class="calc-result">
+          <p class="label">Ocupación necesaria</p>
+          <p class="value" id="occNeeded">23%</p>
+        </div>
+        <div class="calc-result feasible" id="feasCard">
+          <p class="label">Viabilidad</p>
+          <p class="value" id="feasLabel" style="font-size:24px;">Factible</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <p class="section-num">iv.</p>
+    <h2 class="section-heading">Proyección <em>mes a mes</em></h2>
+    <p class="section-lede">
+      El Salvador tiene estacionalidad fuerte. Tres meses pico (Semana Santa,
+      diciembre, enero) cargan con casi el 40% del ingreso anual. El plan
+      financiero debe asumir esa realidad desde el primer día.
+    </p>
+
+    <div class="chart-wrap">
+      <div class="legend">
+        <span><span class="legend-dot" style="background:#3A6B3A"></span>Temporada alta</span>
+        <span><span class="legend-dot" style="background:#7A9166"></span>Temporada media</span>
+        <span><span class="legend-dot" style="background:#C5BC9E"></span>Temporada baja</span>
+      </div>
+      <div class="chart-container">
+        <canvas id="monthChart" role="img" aria-label="Ingresos estimados por mes a tarifa de $105 por noche."></canvas>
+      </div>
+    </div>
+
+    <div class="month-grid">
+      <div class="month-card worst">
+        <p class="month-label">El peor mes</p>
+        <p class="month-name">Mayo</p>
+        <p class="month-amount">$515</p>
+        <p class="month-meta">~$735 bruto · neto después de costos · 7 noches</p>
+        <p class="month-strategy">
+          Fin de vacaciones escolares, calor extremo, sin festivos. Ningún
+          ajuste de precio lo resuelve por completo. La única estrategia válida
+          es <span class="serif-italic">acumular superávit</span> de los meses
+          pico para subsidiar este. Opcionalmente, ofrece descuento del 25%
+          por estadías largas (semana o mes) para nómadas digitales con Starlink.
+        </p>
+      </div>
+      <div class="month-card peak">
+        <p class="month-label">El mes pico</p>
+        <p class="month-name">Semana Santa</p>
+        <p class="month-amount">$1,875</p>
+        <p class="month-meta">~$2,677 bruto · neto después de costos · 25 noches</p>
+        <p class="month-strategy">
+          Es el oro del año. En 2025 las casas con piscina en residenciales
+          de San Juan Opico se agotaron semanas antes. <span class="serif-italic">
+          Sube tarifa a $130 – $150</span> por noche, exige mínimo 3 noches,
+          y abre el calendario con 4 meses de anticipación.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <p class="section-num">v.</p>
+    <h2 class="section-heading">Estrategia <em>multi-canal</em></h2>
+    <p class="section-lede">
+      Depender únicamente de Airbnb es un error estratégico. Listar en
+      múltiples plataformas puede subir tu ocupación de 42% a 60% — diferencia
+      de $6,900 anuales sobre la misma propiedad.
+    </p>
+
+    <div class="layer">
+      <div class="layer-num">1</div>
+      <p class="layer-title">Plataformas globales</p>
+      <p class="layer-desc">OTAs (Online Travel Agencies) que dominan el descubrimiento internacional.</p>
+      <div class="platform-grid">
+        <div class="platform">
+          <div class="platform-header">
+            <p class="platform-name">Airbnb</p>
+            <span class="platform-tag tag-essential">Esencial</span>
+          </div>
+          <p class="platform-desc">Tu canal principal. 60 – 70% de las reservas vienen de aquí. Comisión típica del 3% al host.</p>
+          <p class="platform-audience">Millennials, Gen Z, internacionales y locales jóvenes.</p>
+        </div>
+        <div class="platform">
+          <div class="platform-header">
+            <p class="platform-name">Vrbo</p>
+            <span class="platform-tag tag-recommended">Recomendado</span>
+          </div>
+          <p class="platform-desc">~1,096 propiedades en El Salvador. Solo casas completas. Comisión 5% + 3% procesamiento.</p>
+          <p class="platform-audience">Familias 25 – 54 años, hermanos lejanos en EE.UU.</p>
+        </div>
+        <div class="platform">
+          <div class="platform-header">
+            <p class="platform-name">Booking.com</p>
+            <span class="platform-tag tag-recommended">Recomendado</span>
+          </div>
+          <p class="platform-desc">Mayor tráfico internacional del mundo. Comisión 15% pero acceso a millones de usuarios.</p>
+          <p class="platform-audience">Viajeros de negocios, internacionales, reservas de última hora.</p>
+        </div>
+        <div class="platform">
+          <div class="platform-header">
+            <p class="platform-name">Google Vacation Rentals</p>
+            <span class="platform-tag tag-free">Gratis</span>
+          </div>
+          <p class="platform-desc">Aparece en Google Maps automáticamente si listas en Airbnb o Vrbo. No es plataforma directa.</p>
+          <p class="platform-audience">Visibilidad orgánica en búsquedas de "alquiler San Juan Opico".</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="layer">
+      <div class="layer-num">2</div>
+      <p class="layer-title">Canales locales salvadoreños</p>
+      <p class="layer-desc">Donde se mueven las reservas para fin de semana, Semana Santa y eventos locales.</p>
+      <div class="platform-grid">
+        <div class="platform">
+          <p class="platform-name">Grupos Facebook</p>
+          <p class="platform-desc" style="margin-top:0.5rem">"Casas en alquiler El Salvador", "Casas e Inmuebles Venta y Alquiler ES", "Alquiler El Salvador" (@alquilersv).</p>
+        </div>
+        <div class="platform">
+          <p class="platform-name">Encuentra24.com</p>
+          <p class="platform-desc" style="margin-top:0.5rem">El portal de clasificados #1 en El Salvador. Publicación con fotos y WhatsApp directo.</p>
+        </div>
+        <div class="platform">
+          <p class="platform-name">Locanto El Salvador</p>
+          <p class="platform-desc" style="margin-top:0.5rem">Publicación gratuita. Bajo volumen pero suma exposición SEO local.</p>
+        </div>
+        <div class="platform">
+          <p class="platform-name">Facebook Marketplace</p>
+          <p class="platform-desc" style="margin-top:0.5rem">Filtro por San Juan Opico. Ideal para reservas locales del fin de semana.</p>
+        </div>
+        <div class="platform">
+          <p class="platform-name">Grupos de WhatsApp</p>
+          <p class="platform-desc" style="margin-top:0.5rem">Residencial Ciudad Marsella, iglesia local, hermanos lejanos retornando. Canal subestimado.</p>
+        </div>
+        <div class="platform">
+          <p class="platform-name">Clasificados.sv (IG)</p>
+          <p class="platform-desc" style="margin-top:0.5rem">Cuenta de Instagram con 4,400+ seguidores enfocada en inmuebles de El Salvador.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="layer">
+      <div class="layer-num">3</div>
+      <p class="layer-title">Activos digitales propios</p>
+      <p class="layer-desc">Boca a boca digital. Construye audiencia que reserva directo y te ahorra comisiones.</p>
+      <div class="platform-grid">
+        <div class="platform">
+          <p class="platform-name">Instagram</p>
+          <p class="platform-desc" style="margin-top:0.5rem">Cuenta de empresa con Reels: la casa, alrededores, Joya de Cerén, La Toma. Bio con link al Airbnb.</p>
+        </div>
+        <div class="platform">
+          <p class="platform-name">TikTok</p>
+          <p class="platform-desc" style="margin-top:0.5rem">Tours en 30 segundos, "qué hacer cerca". Hashtags #ElSalvador #SanJuanOpico funcionan muy bien.</p>
+        </div>
+        <div class="platform">
+          <p class="platform-name">Sitio web propio</p>
+          <p class="platform-desc" style="margin-top:0.5rem">Una landing simple con link directo a Airbnb y WhatsApp. Capturas huéspedes repetidos sin comisión.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="warning">
+      <p class="label">⚠ Riesgo crítico</p>
+      <p class="title">La doble reserva mata tu calificación</p>
+      <p class="body">
+        A partir de 3 o más plataformas necesitas un <span class="serif-italic">Channel Manager</span>
+        (Hospitable, Hosthub, iGMS — entre $20 y $40 al mes) que sincronice
+        automáticamente los calendarios. Sin esta herramienta, tarde o temprano
+        ocurre una doble reserva — y Airbnb penaliza severamente: pérdida de
+        Superhost, caída en ranking, hasta suspensión temporal de la cuenta.
+      </p>
+    </div>
+  </section>
+
+  <section>
+    <p class="section-num">vi.</p>
+    <h2 class="section-heading">Plan de <em>90 días</em></h2>
+    <p class="section-lede">
+      Los primeros 90 días definen tus primeras 50 reseñas — y esas reseñas
+      definen tu ranking durante los siguientes 12 meses. Ejecuta en este orden.
+    </p>
+
+    <div class="timeline">
+      <div class="phase">
+        <p class="phase-label">Mes 01 · Fundación</p>
+        <p class="phase-title">Lanzamiento en Airbnb con precio agresivo</p>
+        <ul class="phase-actions">
+          <li>Fotografía profesional (no de celular) — invertir $150 – $250 una vez</li>
+          <li>Publicar en Airbnb con precio inicial de $85 – $90 por noche (10 – 15% bajo mercado)</li>
+          <li>Abrir cuenta de Instagram de la propiedad con bio enlazada al Airbnb</li>
+          <li>Configurar reglas: mínimo 2 noches, check-in 3pm, check-out 11am</li>
+          <li>Crear documento de bienvenida con instrucciones, WiFi, recomendaciones locales</li>
+        </ul>
+      </div>
+      <div class="phase">
+        <p class="phase-label">Mes 02 · Reseñas</p>
+        <p class="phase-title">Acumular las primeras 5 estrellas</p>
+        <ul class="phase-actions">
+          <li>Meta: 8 – 12 reservas con perfecta atención (responder en menos de 1 hora)</li>
+          <li>Personalizar bienvenida: nota escrita a mano, agua, café local</li>
+          <li>Solicitar reseña en checkout con mensaje cálido y específico</li>
+          <li>Comenzar a publicar Reels semanales en Instagram (interior, exterior, alrededores)</li>
+          <li>Listar en Encuentra24.com y en 3 grupos de Facebook salvadoreños</li>
+        </ul>
+      </div>
+      <div class="phase">
+        <p class="phase-label">Mes 03 · Expansión</p>
+        <p class="phase-title">Multi-plataforma con channel manager</p>
+        <ul class="phase-actions">
+          <li>Contratar channel manager (Hospitable $25/mes recomendado para empezar)</li>
+          <li>Crear listing idéntico en Vrbo y Booking.com</li>
+          <li>Subir tarifa base a $105 (ya con 10+ reseñas positivas justifica el ajuste)</li>
+          <li>Abrir calendario y precios diferenciados para Semana Santa con 4 meses de anticipación</li>
+          <li>Comenzar a comunicarte con primeros huéspedes para reserva directa repetida</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <p class="section-num">vii.</p>
+    <h2 class="section-heading">Del bruto al <em>neto</em></h2>
+    <p class="section-lede">
+      No todo el ingreso bruto es ganancia. Esta es la descomposición real
+      de los costos operativos — proyectada para tu primer año en ambos
+      escenarios.
+    </p>
+
+    <div style="margin-top:3rem;display:grid;grid-template-columns:1fr 1fr;gap:2rem;">
+      <div class="property-card" style="background:var(--cream-warm);">
+        <div style="display:flex;justify-content:space-between;align-items:baseline;margin-bottom:1.5rem;">
+          <h3 style="margin:0;">Solo Airbnb</h3>
+          <span style="font-size:11px;letter-spacing:0.18em;text-transform:uppercase;color:var(--espresso-mute);">42% ocupación</span>
+        </div>
+        <table style="width:100%;font-size:14px;border-collapse:collapse;">
+          <tr style="border-bottom:0.5px solid var(--rule);"><td style="padding:0.6rem 0;color:var(--espresso);">Ingreso bruto anual</td><td style="text-align:right;padding:0.6rem 0;font-family:'Fraunces',serif;color:var(--espresso);">$16,065</td></tr>
+          <tr><td style="padding:0.6rem 0;color:var(--espresso-soft);font-size:13px;">— Comisión Airbnb (3%)</td><td style="text-align:right;padding:0.6rem 0;color:var(--espresso-soft);">$482</td></tr>
+          <tr><td style="padding:0.6rem 0;color:var(--espresso-soft);font-size:13px;">— Limpieza (61 estancias × $25)</td><td style="text-align:right;padding:0.6rem 0;color:var(--espresso-soft);">$1,525</td></tr>
+          <tr><td style="padding:0.6rem 0;color:var(--espresso-soft);font-size:13px;">— Suministros ($60/mes)</td><td style="text-align:right;padding:0.6rem 0;color:var(--espresso-soft);">$720</td></tr>
+          <tr><td style="padding:0.6rem 0;color:var(--espresso-soft);font-size:13px;">— Reserva mantenimiento (10%)</td><td style="text-align:right;padding:0.6rem 0;color:var(--espresso-soft);">$1,606</td></tr>
+          <tr style="border-bottom:1px solid var(--rule);"><td style="padding:0.6rem 0;color:var(--espresso-soft);font-size:13px;">— Servicios extra (Starlink + luz)</td><td style="text-align:right;padding:0.6rem 0;color:var(--espresso-soft);">$420</td></tr>
+          <tr><td style="padding:1rem 0 0.4rem;color:var(--espresso);font-weight:500;">Ingreso neto anual</td><td style="text-align:right;padding:1rem 0 0.4rem;font-family:'Fraunces',serif;font-size:24px;color:var(--success);">$11,312</td></tr>
+          <tr><td style="padding:0 0 0.4rem;color:var(--espresso-mute);font-size:12px;">Promedio mensual neto</td><td style="text-align:right;padding:0 0 0.4rem;font-family:'Fraunces',serif;color:var(--espresso);">$943</td></tr>
+          <tr><td style="padding:0;color:var(--espresso-mute);font-size:12px;">Margen neto</td><td style="text-align:right;padding:0;color:var(--espresso);font-size:13px;">70%</td></tr>
+        </table>
+      </div>
+
+      <div class="property-card" style="background:var(--cream-warm);border-top:3px solid var(--success);">
+        <div style="display:flex;justify-content:space-between;align-items:baseline;margin-bottom:1.5rem;">
+          <h3 style="margin:0;">Multi-canal</h3>
+          <span style="font-size:11px;letter-spacing:0.18em;text-transform:uppercase;color:var(--espresso-mute);">60% ocupación</span>
+        </div>
+        <table style="width:100%;font-size:14px;border-collapse:collapse;">
+          <tr style="border-bottom:0.5px solid var(--rule);"><td style="padding:0.6rem 0;color:var(--espresso);">Ingreso bruto anual</td><td style="text-align:right;padding:0.6rem 0;font-family:'Fraunces',serif;color:var(--espresso);">$22,995</td></tr>
+          <tr><td style="padding:0.6rem 0;color:var(--espresso-soft);font-size:13px;">— Comisión ponderada (~7%)</td><td style="text-align:right;padding:0.6rem 0;color:var(--espresso-soft);">$1,391</td></tr>
+          <tr><td style="padding:0.6rem 0;color:var(--espresso-soft);font-size:13px;">— Limpieza (88 estancias × $25)</td><td style="text-align:right;padding:0.6rem 0;color:var(--espresso-soft);">$2,200</td></tr>
+          <tr><td style="padding:0.6rem 0;color:var(--espresso-soft);font-size:13px;">— Suministros ($60/mes)</td><td style="text-align:right;padding:0.6rem 0;color:var(--espresso-soft);">$720</td></tr>
+          <tr><td style="padding:0.6rem 0;color:var(--espresso-soft);font-size:13px;">— Reserva mantenimiento (10%)</td><td style="text-align:right;padding:0.6rem 0;color:var(--espresso-soft);">$2,300</td></tr>
+          <tr><td style="padding:0.6rem 0;color:var(--espresso-soft);font-size:13px;">— Servicios extra (Starlink + luz)</td><td style="text-align:right;padding:0.6rem 0;color:var(--espresso-soft);">$420</td></tr>
+          <tr style="border-bottom:1px solid var(--rule);"><td style="padding:0.6rem 0;color:var(--espresso-soft);font-size:13px;">— Channel manager ($25/mes)</td><td style="text-align:right;padding:0.6rem 0;color:var(--espresso-soft);">$300</td></tr>
+          <tr><td style="padding:1rem 0 0.4rem;color:var(--espresso);font-weight:500;">Ingreso neto anual</td><td style="text-align:right;padding:1rem 0 0.4rem;font-family:'Fraunces',serif;font-size:24px;color:var(--success);">$15,664</td></tr>
+          <tr><td style="padding:0 0 0.4rem;color:var(--espresso-mute);font-size:12px;">Promedio mensual neto</td><td style="text-align:right;padding:0 0 0.4rem;font-family:'Fraunces',serif;color:var(--espresso);">$1,305</td></tr>
+          <tr><td style="padding:0;color:var(--espresso-mute);font-size:12px;">Margen neto</td><td style="text-align:right;padding:0;color:var(--espresso);font-size:13px;">68%</td></tr>
+        </table>
+      </div>
+    </div>
+
+    <div class="warning" style="margin-top:3rem;background:#E8E0CC;border-left-color:var(--forest);">
+      <p class="label" style="color:var(--forest);">Diferencia neta anual</p>
+      <p class="title">$4,353 adicionales al año por usar multi-canal</p>
+      <p class="body">
+        Eso es $363 adicionales al mes en tu bolsillo — neto, después de
+        comisiones más altas (Booking 15%) y el channel manager ($25/mes).
+        El multi-canal no solo sube ingresos brutos: <span class="serif-italic">el
+        margen neto se mantiene parejo</span> porque la ocupación adicional
+        amortiza los costos fijos.
+      </p>
+    </div>
+
+    <p style="margin-top:2rem;font-size:13px;color:var(--espresso-mute);font-style:italic;max-width:680px;line-height:1.7;">
+      Notas: la limpieza asume estancia promedio de 2.5 noches y un costo real
+      de $25 por turnover (lo que pagas a quien limpia; al huésped Airbnb le
+      cobra esto aparte, así que el efecto neto es cero). La reserva del 10%
+      para mantenimiento cubre reparaciones, reposición de sábanas y toallas,
+      y emergencias. Servicios extra estima el incremento mensual de Starlink
+      (~$15) y consumo eléctrico adicional por A/C (~$20).
+    </p>
+  </section>
+
+  <footer>
+    <p class="mark">❦</p>
+    <p class="meta">Dossier preparado · Ciudad Marsella · San Juan Opico · 2026</p>
+  </footer>
+
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.js"></script>
+<script>
+const mortSlider = document.getElementById('mortSlider');
+const rateSlider = document.getElementById('rateSlider');
+const mortVal = document.getElementById('mortVal');
+const rateVal = document.getElementById('rateVal');
+const nightsNeeded = document.getElementById('nightsNeeded');
+const occNeeded = document.getElementById('occNeeded');
+const feasLabel = document.getElementById('feasLabel');
+const feasCard = document.getElementById('feasCard');
+
+function updateCalc() {
+  const m = parseInt(mortSlider.value);
+  const r = parseInt(rateSlider.value);
+  mortVal.textContent = '$' + m.toLocaleString();
+  rateVal.textContent = '$' + r;
+  const tarifaNeta = r * 0.70;
+  const nights = Math.ceil(m / tarifaNeta);
+  const occ = Math.round((nights / 30) * 100);
+  nightsNeeded.textContent = nights;
+  occNeeded.textContent = occ + '%';
+  feasCard.classList.remove('feasible','moderate','difficult');
+  if (occ <= 35) {
+    feasLabel.textContent = 'Factible';
+    feasCard.classList.add('feasible');
+  } else if (occ <= 55) {
+    feasLabel.textContent = 'Moderado';
+    feasCard.classList.add('moderate');
+  } else {
+    feasLabel.textContent = 'Difícil';
+    feasCard.classList.add('difficult');
+  }
+}
+mortSlider.addEventListener('input', updateCalc);
+rateSlider.addEventListener('input', updateCalc);
+updateCalc();
+
+const months = ['Ene','Feb','Mar','Abr','May','Jun','Jul','Ago','Sep','Oct','Nov','Dic'];
+const occRates = [0.65,0.40,0.85,0.65,0.23,0.27,0.30,0.55,0.30,0.40,0.45,0.75];
+const baseRate = 105;
+const revs = occRates.map(o => Math.round(o * 30 * baseRate));
+const colors = occRates.map(o => o >= 0.60 ? '#3A6B3A' : o >= 0.40 ? '#7A9166' : '#C5BC9E');
+
+new Chart(document.getElementById('monthChart'), {
+  type: 'bar',
+  data: {
+    labels: months,
+    datasets: [{
+      data: revs,
+      backgroundColor: colors,
+      borderWidth: 0,
+      borderRadius: 2,
+    }]
+  },
+  options: {
+    responsive: true,
+    maintainAspectRatio: false,
+    plugins: {
+      legend: { display: false },
+      tooltip: {
+        backgroundColor: '#2A1F18',
+        titleFont: { family: 'Outfit', size: 12 },
+        bodyFont: { family: 'Fraunces', size: 16 },
+        padding: 12,
+        callbacks: {
+          label: ctx => '$' + Math.round(ctx.parsed.y).toLocaleString()
+        }
+      }
+    },
+    scales: {
+      y: {
+        min: 0,
+        max: 3000,
+        ticks: {
+          callback: v => '$' + v.toLocaleString(),
+          font: { family: 'Outfit', size: 11 },
+          color: '#8A7560'
+        },
+        grid: { color: 'rgba(42,31,24,0.06)' },
+        border: { display: false }
+      },
+      x: {
+        ticks: {
+          font: { family: 'Outfit', size: 11 },
+          color: '#5C4A3D'
+        },
+        grid: { display: false },
+        border: { color: 'rgba(42,31,24,0.12)' }
+      }
+    }
+  }
+});
+</script>
+</body>
+</html>
